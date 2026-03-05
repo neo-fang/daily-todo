@@ -1,0 +1,562 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+header {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.date {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    font-weight: 300;
+}
+
+main {
+    padding: 30px;
+}
+
+.task-input-section {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.priority-select {
+    padding: 15px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.priority-select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.date-input {
+    padding: 15px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.date-input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+#taskInput {
+    flex: 1;
+    padding: 15px 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 25px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+#taskInput:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+button {
+    padding: 15px 25px;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+#addTaskBtn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+#addTaskBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+}
+
+.tasks-section h2 {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.tasks-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    background: #f8f9fa;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    border-left: 4px solid #6c757d;
+}
+
+.task-item:hover {
+    background: #e9ecef;
+    transform: translateX(5px);
+}
+
+.task-item.priority-high {
+    border-left-color: #dc3545;
+    background: #fff5f5;
+}
+
+.task-item.priority-high:hover {
+    background: #ffe0e0;
+}
+
+.task-item.priority-medium {
+    border-left-color: #ffc107;
+    background: #fffbf0;
+}
+
+.task-item.priority-medium:hover {
+    background: #fff5d6;
+}
+
+.task-item.priority-low {
+    border-left-color: #28a745;
+    background: #f0fff4;
+}
+
+.task-item.priority-low:hover {
+    background: #d4ffdf;
+}
+
+.priority-badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-right: 10px;
+}
+
+.priority-badge.high {
+    background: #dc3545;
+    color: white;
+}
+
+.priority-badge.medium {
+    background: #ffc107;
+    color: #333;
+}
+
+.priority-badge.low {
+    background: #28a745;
+    color: white;
+}
+
+.task-item.completed {
+    opacity: 0.6;
+    background: #e8f5e9;
+}
+
+.task-item.completed .task-text {
+    text-decoration: line-through;
+    color: #666;
+}
+
+.task-checkbox {
+    margin-right: 15px;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.task-text {
+    flex: 1;
+    font-size: 1.1rem;
+    color: #333;
+    word-break: break-word;
+}
+
+.task-delete-btn {
+    background: #ff6b6b;
+    color: white;
+    padding: 8px 15px;
+    font-size: 0.8rem;
+    border-radius: 10px;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.task-item:hover .task-delete-btn {
+    opacity: 1;
+}
+
+.task-delete-btn:hover {
+    background: #ff5252;
+    transform: scale(1.05);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #999;
+}
+
+.empty-state p {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+.empty-state p:first-child {
+    font-size: 1.3rem;
+    color: #666;
+    font-weight: 500;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-header h2 {
+    margin-bottom: 0;
+}
+
+.toggle-btn {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    background: #6c757d;
+    color: white;
+}
+
+.toggle-btn:hover {
+    background: #5a6268;
+    transform: translateY(-1px);
+}
+
+.task-pool-section {
+    margin-top: 30px;
+    padding-top: 30px;
+    border-top: 2px dashed #e0e0e0;
+}
+
+.task-pool-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+
+.task-pool-content:not(.hidden) {
+    max-height: 1000px;
+}
+
+.pool-input-form {
+    margin-bottom: 20px;
+}
+
+.pool-main-input {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.pool-main-input input[type="text"] {
+    flex: 1;
+    padding: 15px 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 25px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.pool-main-input input[type="text"]:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.pool-options {
+    display: flex;
+    gap: 20px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 15px;
+}
+
+.option-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.option-group label {
+    font-size: 0.9rem;
+    color: #666;
+    font-weight: 500;
+}
+
+.due-date-label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.calendar-icon {
+    font-size: 1.1rem;
+}
+
+.task-add-btn {
+    background: #28a745;
+    color: white;
+    padding: 8px 15px;
+    font-size: 0.8rem;
+    border-radius: 10px;
+    margin-right: 5px;
+}
+
+.task-add-btn:hover {
+    background: #218838;
+    transform: scale(1.05);
+}
+
+/* 设置区域样式 */
+.settings-section {
+    margin-top: 30px;
+    padding-top: 30px;
+    border-top: 2px dashed #e0e0e0;
+}
+
+.settings-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+
+.settings-content:not(.hidden) {
+    max-height: 500px;
+}
+
+.setting-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.setting-item:last-child {
+    border-bottom: none;
+}
+
+.setting-item label {
+    font-size: 1rem;
+    color: #333;
+    font-weight: 500;
+}
+
+.setting-item select {
+    padding: 10px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 15px;
+    font-size: 0.95rem;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.setting-item select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* 截止日期显示样式 */
+.due-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.8rem;
+    padding: 3px 8px;
+    border-radius: 8px;
+    margin-right: 10px;
+    background: #e9ecef;
+    color: #666;
+}
+
+.due-date.urgent {
+    background: #ffe0e0;
+    color: #dc3545;
+    animation: pulse 2s infinite;
+}
+
+.due-date.soon {
+    background: #fff3cd;
+    color: #ffc107;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+/* 编辑截止日期样式 */
+.due-date-wrapper {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.due-date-edit {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.due-date-edit input[type="date"] {
+    padding: 3px 8px;
+    border: 1px solid #667eea;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    background: white;
+}
+
+.edit-due-date-btn {
+    padding: 3px 8px;
+    font-size: 0.75rem;
+    background: transparent;
+    border: none;
+    color: #667eea;
+    cursor: pointer;
+    opacity: 0;
+    transition: all 0.2s ease;
+    border-radius: 5px;
+}
+
+.task-item:hover .edit-due-date-btn {
+    opacity: 1;
+}
+
+.edit-due-date-btn:hover {
+    background: rgba(102, 126, 234, 0.1);
+}
+
+.save-due-date-btn,
+.cancel-due-date-btn {
+    padding: 3px 8px;
+    font-size: 0.75rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.save-due-date-btn {
+    background: #28a745;
+    color: white;
+}
+
+.cancel-due-date-btn {
+    background: #6c757d;
+    color: white;
+}
+
+.remove-due-date-btn {
+    padding: 3px 6px;
+    font-size: 0.7rem;
+    background: #ff6b6b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-left: 5px;
+}
+
+footer {
+    display: flex;
+    gap: 10px;
+    padding: 20px 30px;
+    background: #f8f9fa;
+    border-top: 1px solid #e9ecef;
+}
+
+footer button {
+    flex: 1;
+    background: #6c757d;
+    color: white;
+    font-size: 0.9rem;
+}
+
+footer button:hover {
+    background: #5a6268;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .container {
+        margin: 10px;
+        border-radius: 15px;
+    }
+
+    header h1 {
+        font-size: 2rem;
+    }
+
+    .task-input-section {
+        flex-direction: column;
+    }
+
+    footer {
+        flex-direction: column;
+    }
+
+    main {
+        padding: 20px;
+    }
+}
